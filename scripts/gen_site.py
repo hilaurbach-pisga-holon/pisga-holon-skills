@@ -95,7 +95,7 @@ HEAD_TAIL = base[base.index('<link rel="icon"'):base.index('</head>')]
 header = base[base.index('<body'):base.index('<main id="main">')]
 header = header[header.index('>') + 1:]
 NAV = [('index.html', 'דף הבית'), ('skills.html', 'כל המיומנויות'), ('route.html', 'מחשב המסלול'),
-       ('activities.html', 'פעילויות לכיתה'), ('rubric.html', 'המדרג המלא'), ('workshop.html', 'סדנה ומשאבים'), ('contact.html', 'כתבו לנו')]
+       ('activities.html', 'פעילויות לכיתה'), ('rubric.html', 'המדרג המלא'), ('lead.html', 'למנהלים ולצוותים'), ('workshop.html', 'סדנה ומשאבים'), ('contact.html', 'כתבו לנו')]
 def nav_html(cur):
     return '<nav class="wrap main-nav" aria-label="ניווט ראשי"><ul>' + ''.join(
         '<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if h == cur else '', t) for h, t in NAV) + '</ul></nav>'
@@ -137,7 +137,7 @@ def src_line(s):
     return '<p class="src">מקור: %s</p>' % ' · '.join(parts)
 
 NOTE = ('<p class="core-draft"><b>חשוב לדעת:</b> ההגדרה והפירוק ל%s לקוחים מהמקורות הרשמיים. '
-        'ארבע הרמות, הצעדים והיעד לפי שלב חינוך הם הצעה של מרכז הל"ה למיומנויות, ונועדו להערכה מעצבת ולשיח, לא לציונים.</p>')
+        'ארבע הרמות, הצעדים והיעד לפי שלב חינוך הם הצעה של מרכז הל"ה למיומנויות, ונועדו להערכה מעצבת ולשיח, לא לציונים. <a href="glossary.html">מה ההבדל בין רמה לצעד?</a></p>')
 
 def item_sty(s): return CORESTY.get(s['id'], CATSTY[s['cat']])
 def n_acts(s): return len({y['h'] for a in s['ab'] for y in lad_acts(a)} | {x['id'] for a in s['ab'] for x in XBY.get(a['id'], [])})
@@ -647,6 +647,9 @@ css += CSS_MARK + '''
 @media print{.ab{break-inside:avoid}.lv-track{grid-template-columns:1fr auto 1fr auto 1fr auto 1fr}.find,.ab-links .btn,.kit-box .btn{display:none}}
 '''
 open('styles.css', 'w', encoding='utf-8').write(css)
+# ---------- for principals and staff: glossary, statement bank, calibration, bagrut, staff meetings ----------
+exec(open(os.path.join(HERE, 'gen_lead.py'), encoding='utf-8').read())
+
 # ---------- wording: רמה = where the student is, צעד = how they move up (see scripts/wording.py) ----------
 sys.path.insert(0, HERE)
 import wording
