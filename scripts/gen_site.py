@@ -654,7 +654,4 @@ exec(open(os.path.join(HERE, 'gen_lead.py'), encoding='utf-8').read())
 sys.path.insert(0, HERE)
 import wording
 wording.fix_all()
-# מחשב המסלול מוסתר מהאתר: הסרת כל הקישורים אליו (route.html נשאר בריפו)
-import hide_route
-hide_route.run(True, R)
 print('ok: %d items, %d new activities (ACT-%d to ACT-%d), core: %s' % (len(ITEMS), len(XA), FIRST_NEW_ACT, FIRST_NEW_ACT + len(XA) - 1, ', '.join(CORE)))
