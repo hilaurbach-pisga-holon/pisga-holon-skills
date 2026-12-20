@@ -33,7 +33,7 @@ var N = Math.min(Math.max(parseInt(new URLSearchParams(location.search).get('n')
 var g = document.getElementById('grid');
 for (var i = 1; i <= N; i++) {
   var t = document.createElement('div'); t.className = 'tk';
-  t.innerHTML = '<div class="hd"><b>✈ כרטיס עלייה · תוכנית טיסה</b><span>שולחן ' + i + '</span></div><div class="bd"><div class="q"></div><div><h2>מסיימים? סורקים ושולחים</h2><p>מעתיקים את תוכנית הטיסה מהדף לטופס. התוצר יופיע מיד על הקיר במצגת.</p></div></div>';
+  t.innerHTML = '<div class="hd"><b>✈ בונים את המטוס</b><span>שולחן ' + i + '</span></div><div class="bd"><div class="q"></div><div><h2>מסיימים? סורקים ושולחים</h2><p>בונים בטופס את המטוס של השולחן: גוף, כנפיים ומנוע. המטוס יופיע מיד על הקיר במצגת.</p></div></div>';
   g.appendChild(t);
   try { new QRCode(t.querySelector('.q'), { text: BASE + i, width: 300, height: 300, correctLevel: QRCode.CorrectLevel.M }); } catch (e) { t.querySelector('.q').textContent = BASE + i; }
 }
