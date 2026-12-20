@@ -14,9 +14,10 @@
 import re, json, sys, os, glob, importlib.util
 from html import escape as E
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 R = sys.argv[1]
 os.chdir(R)
-UPDATED = '24.11.2026'
+UPDATED = '20.12.2026'
 LEVELS = ['מתחיל', 'מתפתח', 'מיומן', 'מוביל']
 STAGES = [('גן–ב׳', 1), ('ג׳–ו׳', 2), ('ז׳–ט׳', 2), ('י׳–י״ב', 3)]
 CATSTY = {
@@ -42,7 +43,7 @@ LAD = D['lad']
 def fn(sid): return 'item-%s.html' % sid.lower()
 def kitfn(sid): return 'print-item-%s.html' % sid.lower()
 def unit(s): return 'רכיבים' if ('ערך' in s['t'] or s['cat'] == 'V') else 'יכולות'
-def trans(st): return 'משלב %d (%s) לשלב %d (%s)' % (st, LEVELS[st - 1], st + 1, LEVELS[st])
+def trans(st): return 'מ%s ל%s' % (LEVELS[st - 1], LEVELS[st])
 
 ITEMS, AB = [], {}
 for c in D['cats']:
@@ -103,7 +104,7 @@ FOOTER = '''<footer class="site-footer">
  <div class="wrap">
   <img src="assets/logo-vertical.png" alt="פסג&quot;ה חולון – מרכז הל&quot;ה למיומנויות" width="90" height="83">
   <p><strong>מרכז הל"ה למיומנויות</strong> · פסג"ה חולון · חקר. חדשנות. חברה.</p>
-  <p class="muted">ההגדרות והפירוק ליכולות לקוחים מהמקורות הרשמיים, כפי שרוכזו ב<a href="https://ramishaked.github.io/ed-skills/" target="_blank" rel="noopener">מפת המיומנויות והערכים</a> של המו"פ העירוני בחולון. הרמות, המעברים והיעדים לפי שלב חינוך הם הצעה של מרכז הל"ה למיומנויות, ואינם ניסוח של משרד החינוך. המתודולוגיה מבוססת על "למידה מבוססת מיומנויות: ארגז כלים למורה ולמנהל/ת", מרכז פואנטה, 2021.</p>
+  <p class="muted">ההגדרות והפירוק ליכולות לקוחים מהמקורות הרשמיים, כפי שרוכזו ב<a href="https://ramishaked.github.io/ed-skills/" target="_blank" rel="noopener">מפת המיומנויות והערכים</a> של המו"פ העירוני בחולון. הרמות, הצעדים והיעדים לפי שלב חינוך הם הצעה של מרכז הל"ה למיומנויות, ואינם ניסוח של משרד החינוך. המתודולוגיה מבוססת על "למידה מבוססת מיומנויות: ארגז כלים למורה ולמנהל/ת", מרכז פואנטה, 2021.</p>
   <p class="muted footer-contact" id="about">פסג&quot;ה חולון · האיזמל 1, חולון · טלפון: <a href="tel:+97237444703" dir="ltr">03-7444703</a> · וואטסאפ: <a href="https://wa.me/972553072407" target="_blank" rel="noopener" dir="ltr">055-3072407</a> · דוא&quot;ל: <a href="mailto:Secretary@pisga.org" dir="ltr">Secretary@pisga.org</a></p>
   <p class="muted updated">עודכן לאחרונה: %s</p>
  </div>
@@ -136,7 +137,7 @@ def src_line(s):
     return '<p class="src">מקור: %s</p>' % ' · '.join(parts)
 
 NOTE = ('<p class="core-draft"><b>חשוב לדעת:</b> ההגדרה והפירוק ל%s לקוחים מהמקורות הרשמיים. '
-        'ארבע הרמות, "איך עוברים" והיעד לפי שלב חינוך הם הצעה של מרכז הל"ה למיומנויות, ונועדו להערכה מעצבת ולשיח, לא לציונים.</p>')
+        'ארבע הרמות, הצעדים והיעד לפי שלב חינוך הם הצעה של מרכז הל"ה למיומנויות, ונועדו להערכה מעצבת ולשיח, לא לציונים.</p>')
 
 def item_sty(s): return CORESTY.get(s['id'], CATSTY[s['cat']])
 def n_acts(s): return len({y['h'] for a in s['ab'] for y in lad_acts(a)} | {x['id'] for a in s['ab'] for x in XBY.get(a['id'], [])})
@@ -156,7 +157,7 @@ for idx, s in enumerate(ITEMS):
             if i < 3:
                 tx = [x for x in xs if x['st'] == i + 1]
                 act = ''.join('<a class="tr-act" href="activities.html#%s">פעילות: %s</a>' % (x['id'], E(x['n'])) for x in tx)
-                track += '<li class="tr"><span class="tr-lab">איך עוברים ל%s</span><span>%s</span>%s</li>' % (LEVELS[i + 1], E(a['tr'][i]), act)
+                track += '<li class="tr"><span class="tr-lab">הצעד ל%s</span><span>%s</span>%s</li>' % (LEVELS[i + 1], E(a['tr'][i]), act)
         lad = ''.join('<li><a href="rubric.html#%s"><span class="code">%s</span> %s</a></li>' % (lid, lid, E(LAD[lid]['title'])) for lid in a.get('lad', []) if lid in LAD)
         la = lad_acts(a)
         rows = [('activities.html#' + x['id'], x['n'], '%d דק\' · %s' % (x['dur'], trans(x['st']))) for x in xs] + [(y['h'], y['t'], y.get('info', '')) for y in la]
@@ -170,7 +171,7 @@ for idx, s in enumerate(ITEMS):
         if a.get('g'): meta.append(E(a['g']))
         if a.get('s20'): meta.append('חלק מ"הלומד העצמאי"')
         abs_html += ('<article class="ab" id="%s"><header class="ab-head"><span class="code">%s</span><h3>%s</h3></header>%s'
-                     '<p class="def">%s</p><ol class="lv-track" aria-label="ארבע רמות ואיך עוברים ביניהן">%s</ol>%s'
+                     '<p class="def">%s</p><ol class="lv-track" aria-label="ארבע רמות והצעדים ביניהן">%s</ol>%s'
                      '<p class="ab-links"><a class="btn" href="route.html#%s">פתיחה במחשב המסלול</a>%s</p></article>') % (
             a['id'], a['id'], E(a['n']), ('<p class="ab-meta">%s</p>' % ' · '.join(meta)) if meta else '', E(a['d']), track, extra,
             a['id'], (' <a class="ab-src" href="%s" target="_blank" rel="noopener">המקור הרשמי%s</a>' % (E(a['l']), (', עמ\' ' + E(a['p'])) if a.get('p') else '')) if a.get('l') else '')
@@ -186,7 +187,7 @@ for idx, s in enumerate(ITEMS):
     if is_core:
         core_intro = ('<section class="wrap block core-how"><h2>איך עובדים עם מיומנות ליבה</h2><ol class="steps">'
                       '<li><b>מאבחנים</b> עם כרטיס ההערכה העצמית וטבלת התצפית: באיזו רמה רוב הכיתה בכל %s?</li>'
-                      '<li><b>בוחרים מעבר</b> אחד: לכל מעבר בין רמות יש כאן פעילות מוכנה, מסומנת בסולם.</li>'
+                      '<li><b>בוחרים צעד</b> אחד: לכל צעד בין רמות יש כאן פעילות מוכנה, מסומנת בסולם.</li>'
                       '<li><b>מתרגלים</b> את הפעילות כמה פעמים, בכמה מקצועות, לאורך כמה שבועות.</li>'
                       '<li><b>חוזרים לאבחון</b> ומתעדים בשפת הרמות: מתחיל, מתפתח, מיומן, מוביל.</li></ol></section>') % ('יכולת' if u == 'יכולות' else 'רכיב')
     body = (
@@ -196,12 +197,12 @@ for idx, s in enumerate(ITEMS):
         '<p class="cta-row"><a class="btn ghost" href="route.html#%s">לבניית מסלול במחשב המסלול</a></p></div>'
         '<aside class="side"><div class="kd tgt-box"><h2>יעד מוצע לפי שלב חינוך</h2><table class="tgt-table"><tbody>%s</tbody></table>'
         '<p class="muted small">אותו יעד לכל ה%s. מתאימים לתלמידים שלכם.</p></div>%s</aside></section>%s'
-        '<section class="wrap block"><h2>ה%s: ארבע רמות ואיך עוברים</h2><div class="ab-list">%s</div></section>%s</div>'
+        '<section class="wrap block"><h2>ה%s: ארבע רמות והצעדים ביניהן</h2><div class="ab-list">%s</div></section>%s</div>'
     ) % (sty, s['cat'], CATSHORT[s['cat']], E(s['grp']), core_flag, E(s['t']), s['id'], E(s['n']), E(s['d']), src_line(s),
          sty, NOTE % u, len(s['ab']), u, toc, s['id'], tgt_rows, u, kit, core_intro, u, abs_html, pn)
     body += ('<section class="wrap block"><p class="ask-inline">חסר לכם משהו ב%s? <a href="contact.html?item=%s">כתבו לנו מה צריך</a> ונחזור אליכם.</p></section>' % (E(s['n']), s['id']))
     page(fn(s['id']), '%s | מרכז הל"ה למיומנויות' % s['n'],
-         '%s: הגדרה, %d %s, ארבע רמות, איך עוברים מרמה לרמה ופעילויות לכיתה.' % (s['n'], len(s['ab']), u), body)
+         '%s: הגדרה, %d %s, ארבע רמות, צעדים מרמה לרמה ופעילויות לכיתה.' % (s['n'], len(s['ab']), u), body)
 
 # ---------- print kits ----------
 KIT_CSS = ('<style>.sa-ab{margin:0 0 4mm;break-inside:avoid}.sa-ab h2{margin:0 0 1.5mm;font-size:12pt}.sa-ab ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}'
@@ -236,7 +237,7 @@ for s in ITEMS:
 
 for x in XA:
     a = AB[x['ab']]; s = a['item']
-    inner = ('<div class="meta"><div><b>משך</b>%d דקות</div><div><b>יכולת</b>%s</div><div><b>מעבר בין רמות</b>%s</div></div>'
+    inner = ('<div class="meta"><div><b>משך</b>%d דקות</div><div><b>יכולת</b>%s</div><div><b>צעד</b>%s</div></div>'
              '<h2>חומרים</h2><p>%s</p><h2>מהלך</h2><ol class="steps">%s</ol><div class="box"><h2>שאלה לסיכום</h2><ul class="qs"><li>%s</li></ul></div>') % (
         x['dur'], E(a['n']), trans(x['st']), E(x['mat']), ''.join('<li>%s</li>' % E(t) for t in x['steps']), E(x['q']))
     two = []
@@ -283,7 +284,7 @@ def art(x):
     a = AB[x['ab']]; s = a['item']; fam, skill = xfam(x)
     core = x['item'] if x['item'] in CORE else None
     h = ('<article class="act fam-%s" id="%s" data-core="%s" data-fam="%s" data-skill="%s" data-stage="%d" data-dur="%d"><h3>%s</h3>%s'
-         '<dl class="act-meta"><dt>משך</dt><dd>%d דקות</dd><dt>יכולת</dt><dd><a href="%s#%s">%s</a> · %s</dd><dt>מעבר</dt><dd>%s</dd></dl>'
+         '<dl class="act-meta"><dt>משך</dt><dd>%d דקות</dd><dt>יכולת</dt><dd><a href="%s#%s">%s</a> · %s</dd><dt>צעד</dt><dd>%s</dd></dl>'
          '<h4>חומרים</h4><p>%s</p><h4>מהלך</h4><ol class="act-steps">%s</ol><h4>שאלה לסיכום</h4><ul><li>%s</li></ul>') % (
         'x' if fam in ('other',) else fam, x['id'], core.lower() if core else 'none', fam, skill, x['st'], x['dur'], E(x['n']), badge(core) if core else '',
         x['dur'], fn(s['id']), a['id'], E(a['n']), E(s['n']), trans(x['st']), E(x['mat']), ''.join('<li>%s</li>' % E(t) for t in x['steps']), E(x['q']))
@@ -299,7 +300,7 @@ xhtml = '<!--x-acts:start-->'
 for k, t, xs in groups:
     intro = ''
     if k == 'core':
-        intro = '<p class="spec-link">פעילות לכל מעבר בין רמות בכל אחת מיכולות הליבה. לכל פעילות: מה מחפשים כדי לדעת שהתלמיד עלה רמה, וגרסה מותאמת.</p>'
+        intro = '<p class="spec-link">פעילות לכל צעד בכל אחת מיכולות הליבה. לכל פעילות: מה מחפשים כדי לדעת שהתלמיד עלה רמה, וגרסה מותאמת.</p>'
     xhtml += '<h2 class="fam-h fam-%s">%s</h2>%s<div class="acts">%s</div>' % (k, t, intro, ''.join(art(x) for x in xs))
 xhtml += '<!--x-acts:end-->'
 end = A.rindex('</article></div></section>') + len('</article></div>')
@@ -364,7 +365,7 @@ TOTAL_ACTS = 252 + len(XA)
 hub = (
     '<section class="hero hero2"><div class="wrap"><p class="eyebrow">מרכז הל"ה למיומנויות · פסג"ה חולון · תשפ"ז</p>'
     '<h1>כל המיומנויות<span>52 מיומנויות, ערכים וכשירויות, 200 יכולות ו-%d פעילויות</span></h1>'
-    '<p class="lead">כל הפריטים שבמפת המיומנויות והערכים של המו"פ העירוני, בשלושה שערים. לכל פריט: הגדרה ומקור, פירוק ליכולות, ולכל יכולת ארבע רמות (מתחיל, מתפתח, מיומן, מוביל), איך עוברים מרמה לרמה, יעד מוצע לפי שלב חינוך ופעילויות לכיתה.</p>'
+    '<p class="lead">כל הפריטים שבמפת המיומנויות והערכים של המו"פ העירוני, בשלושה שערים. לכל פריט: הגדרה ומקור, פירוק ליכולות, ולכל יכולת ארבע רמות (מתחיל, מתפתח, מיומן, מוביל), צעדים קטנים ומדידים מרמה לרמה, יעד מוצע לפי שלב חינוך ופעילויות לכיתה.</p>'
     '<div class="cta"><a class="btn" href="#S">למיומנויות</a><a class="btn ghost" href="route.html">מחשב המסלול</a></div></div></section>'
     '<section class="wrap block"><ul class="core-grid gates">%s</ul>'
     '<div class="find"><label for="q">חיפוש מיומנות, ערך או יכולת</label><input id="q" type="search" placeholder="למשל: הקשבה, ויסות, מקורות מידע" autocomplete="off"><p id="qn" class="muted" aria-live="polite"></p></div>'
@@ -377,7 +378,7 @@ hub = (
     'q.addEventListener("input",f);})();</script>'
 ) % (TOTAL_ACTS, gates, ', '.join(E(SK[c]['n']) for c in CORE), secs, E(s20['n']), E(s20['d']))
 page('skills.html', 'כל המיומנויות | מרכז הל"ה למיומנויות',
-     'כל 52 המיומנויות, הערכים והכשירויות המשלימות, עם 200 יכולות, ארבע רמות לכל יכולת, איך עוברים מרמה לרמה ופעילויות לכיתה.', hub)
+     'כל 52 המיומנויות, הערכים והכשירויות המשלימות, עם 200 יכולות, ארבע רמות לכל יכולת, צעדים מרמה לרמה ופעילויות לכיתה.', hub)
 
 # ---------- contact page ----------
 item_opts = ''.join('<option value="%s">%s</option>' % (E(s['n']), E(s['n'])) for s in ITEMS)
@@ -489,16 +490,16 @@ for i, c in enumerate(CORE):
 home = (
     '<section class="hero hero2">\n <div class="wrap">\n  <p class="eyebrow">אתר מלווה למורים · פסג"ה חולון · תשפ"ז</p>\n'
     '  <h1>מרכז הל"ה למיומנויות<span>הוראה, למידה, הערכה: כל המיומנויות, ברמות ובפעילויות</span></h1>\n'
-    '  <p class="lead">כל המיומנויות, הערכים והכשירויות שבמפת המיומנויות העירונית, עם ארבע רמות לכל יכולת, איך עוברים מרמה לרמה ופעילויות של 5–15 דקות לכל מעבר. במרכז: שלוש מיומנויות הליבה שנבחרו בחולון.</p>\n'
+    '  <p class="lead">כל המיומנויות, הערכים והכשירויות שבמפת המיומנויות העירונית, עם ארבע רמות לכל יכולת, צעדים קטנים ומדידים מרמה לרמה ופעילות של 5–15 דקות לכל צעד. במרכז: שלוש מיומנויות הליבה שנבחרו בחולון.</p>\n'
     '  <div class="cta"><a class="btn" href="#core">למיומנויות הליבה</a><a class="btn ghost" href="skills.html">לכל המיומנויות</a></div>\n </div>\n</section>\n'
     '<section class="wrap block" id="core" aria-labelledby="core-h">\n <h2 id="core-h">מיומנויות הליבה של חולון</h2>\n'
-    ' <p>שלוש המיומנויות שנבחרו בעירייה. לכל אחת: פירוק ליכולות, ארבע רמות, פעילות מוכנה לכל מעבר בין רמות וכלי הערכה להדפסה.</p>\n'
+    ' <p>שלוש המיומנויות שנבחרו בעירייה. לכל אחת: פירוק ליכולות, ארבע רמות, פעילות מוכנה לכל צעד וכלי הערכה להדפסה.</p>\n'
     ' <ul class="core-grid core3">%s</ul>\n</section>\n'
     '<section class="wrap block" id="gates" aria-labelledby="gates-h">\n <h2 id="gates-h">כל המיומנויות, בשלושה שערים</h2>\n <ul class="core-grid gates">%s</ul>\n</section>\n'
     '<section class="wrap block">\n <h2>איך זה עובד</h2>\n <ul class="how4">'
     '<li><b>יכולות</b><span>כל מיומנות, ערך או כשירות מפורקים ליכולות, לפי המקורות הרשמיים.</span></li>'
     '<li><b>ארבע רמות</b><span>לכל יכולת: מתחיל, מתפתח, מיומן, מוביל, בניסוח של התלמיד: "אני...".</span></li>'
-    '<li><b>איך עוברים</b><span>בין כל שתי רמות: מה עושים בכיתה, ופעילות מוכנה של 5–15 דקות.</span></li>'
+    '<li><b>צעדים</b><span>בין כל שתי רמות יש צעד קטן ומדיד: מה עושים בכיתה, ופעילות מוכנה של 5–15 דקות.</span></li>'
     '<li><b>יעד לפי שלב</b><span>יעד מוצע לכל שלב חינוך, מגן ועד י״ב. מתאימים לתלמידים שלכם.</span></li></ul>\n</section>\n'
     '<section class="wrap block" id="start">\n <h2>מאיפה מתחילים</h2>\n <ol class="steps">'
     '<li><b>בוחרים יכולת</b> מתוך מיומנויות הליבה, או מתוך כל המיומנויות לפי מה שבית הספר בחר.</li>'
@@ -552,10 +553,10 @@ for s in ITEMS:
             if skc not in seen and skc != 'HLTH':
                 seen.add(skc); opts.append('<option value="%s" data-fam="%s">%s</option>' % (skc, fam, E(s['n'])))
             st = ''.join('<li class="st st%d"><span class="st-name">%d · %s</span><span class="st-text">%s</span></li>' % (i + 1, i + 1, LEVELS[i], E(x)) for i, x in enumerate(L['stages']))
-            tl = ''.join('<li><span class="tool-step">משלב %d לשלב %d</span><span>%s</span></li>' % (i + 1, i + 2, E(x)) for i, x in enumerate(L['tools']))
+            tl = ''.join('<li><span class="tool-step">צעד מ%s ל%s</span><span>%s</span></li>' % (LEVELS[i], LEVELS[i + 1], E(x)) for i, x in enumerate(L['tools']))
             arts.append('<article class="sub fam-%s" id="%s" data-fam="%s" data-skill="%s" data-draft="1">\n'
                 '<p class="crumbs">%s › <a href="%s#%s">%s</a> › <span class="code">%s</span> %s</p>\n<h3>%s</h3>\n'
-                '<p class="def"><strong>מה זה:</strong> %s</p>\n<h4>איך זה נראה בכיתה – ארבעת השלבים</h4>\n<ol class="stages">%s</ol>\n'
+                '<p class="def"><strong>מה זה:</strong> %s</p>\n<h4>איך זה נראה בכיתה – ארבע הרמות</h4>\n<ol class="stages">%s</ol>\n'
                 '<h4>כלים לקידום <span class="muted">· 5–15 דקות בתוך שיעור רגיל</span></h4>\n<ul class="tools">%s</ul>\n'
                 '<p class="find"><a href="route.html#%s">פתיחה במחשב המסלול</a></p>\n</article>' % (
                 fam, lid, fam, skc, famn, fn(s['id']), a['id'], E(s['n']), a['id'], E(a['n']), E(L['title']), E(L['def']), st, tl, a['id']))
@@ -646,4 +647,8 @@ css += CSS_MARK + '''
 @media print{.ab{break-inside:avoid}.lv-track{grid-template-columns:1fr auto 1fr auto 1fr auto 1fr}.find,.ab-links .btn,.kit-box .btn{display:none}}
 '''
 open('styles.css', 'w', encoding='utf-8').write(css)
+# ---------- wording: רמה = where the student is, צעד = how they move up (see scripts/wording.py) ----------
+sys.path.insert(0, HERE)
+import wording
+wording.fix_all()
 print('ok: %d items, %d new activities (ACT-%d to ACT-%d), core: %s' % (len(ITEMS), len(XA), FIRST_NEW_ACT, FIRST_NEW_ACT + len(XA) - 1, ', '.join(CORE)))

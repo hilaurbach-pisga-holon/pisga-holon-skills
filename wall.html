@@ -120,7 +120,7 @@ function card(r, fresh) {
     ol.appendChild(li);
   });
   c.appendChild(ol);
-  if (r.tmove) { var m = el('div', 'move'); m.appendChild(el('b', null, 'איך עוברים' + (r.tfrom ? ': ' + r.tfrom : ''))); m.appendChild(document.createTextNode(r.tmove)); c.appendChild(m); }
+  if (r.tmove) { var m = el('div', 'move'); m.appendChild(el('b', null, 'הצעד' + (r.tfrom ? ': ' + r.tfrom : ''))); m.appendChild(document.createTextNode(r.tmove)); c.appendChild(m); }
   if (hits) c.appendChild(el('span', 'camflag', 'מבחן המצלמה: ' + hits + (hits === 1 ? ' מילה לבדיקה' : ' מילים לבדיקה')));
   c.addEventListener('click', function (e) { e.stopPropagation(); if (!c.closest('.overlay')) openCard(r.table); });
   return c;
