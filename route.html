@@ -178,9 +178,10 @@ details.ls[open] summary .plus { transform: rotate(45deg); }
 .quote { font-size: 14px; color: var(--muted); border-right: 3px solid var(--line); padding-right: 10px; }
 .steps4 { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .steps4 li { background: var(--surface); border-radius: 12px; padding: 8px 12px; display: grid; grid-template-columns: 76px 1fr; gap: 8px; }
-.steps4 li.tool { background: transparent; padding: 0 12px; font-size: 14px; color: var(--muted); }
+.steps4 li.tool { background: var(--way-soft); margin-inline-start: 28px; padding: 6px 12px; font-size: 14px; color: var(--ink); grid-template-columns: 1fr; gap: 2px; }
 .steps4 li b { font-size: 13px; color: var(--route); }
-.steps4 li.tool b { color: var(--muted); }
+.steps4 li.tool b { color: var(--muted); font-size: 12px; font-weight: 800; }
+.route.calm .stop, .route.calm .turn { animation: none; }
 .acts { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 
 .method { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); padding: 4px 16px; }
@@ -537,7 +538,13 @@ footer { font-size: 13px; color: var(--muted); text-align: center; }
         var hb = el('button', 'here-btn' + (state.here === i ? ' on' : '')); hb.type = 'button';
         hb.innerHTML = PIN; hb.appendChild(document.createTextNode(state.here === i ? 'התלמידים שלנו כאן (לחיצה מבטלת)' : 'התלמידים שלנו כאן'));
         hb.setAttribute('aria-pressed', String(state.here === i));
-        hb.addEventListener('click', function () { state.here = (state.here === i) ? -1 : i; renderRoute(); renderEta(); if (state.here > -1) document.querySelector('.eta').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+        hb.addEventListener('click', function () {
+          var y0 = card.getBoundingClientRect().top;
+          state.here = (state.here === i) ? -1 : i; r.classList.add('calm'); renderRoute(); renderEta();
+          var same = r.querySelectorAll('.stop')[i + 1];
+          if (same) window.scrollBy(0, same.getBoundingClientRect().top - y0);
+          var f = r.querySelector('.turn.focus'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
         card.appendChild(hb);
       }
       r.appendChild(card);
@@ -580,7 +587,7 @@ footer { font-size: 13px; color: var(--muted); text-align: center; }
     var ol = el('ol', 'steps4');
     L.stages.forEach(function (s, i) {
       var li = el('li'); li.appendChild(el('b', null, (i + 1) + ' · ' + LADN[i])); li.appendChild(el('span', null, s)); ol.appendChild(li);
-      if (i < 3 && L.tools[i]) { var t = el('li', 'tool'); t.appendChild(el('b', null, 'כלי ' + (i + 1) + '←' + (i + 2))); t.appendChild(el('span', null, L.tools[i])); ol.appendChild(t); }
+      if (i < 3 && L.tools[i]) { var t = el('li', 'tool'); t.appendChild(el('b', null, '↓ הצעד מ' + LADN[i] + ' ל' + LADN[i + 1])); t.appendChild(el('span', null, L.tools[i])); ol.appendChild(t); }
     });
     b.appendChild(ol);
     if (L.acts && L.acts.length) {
@@ -642,7 +649,7 @@ footer { font-size: 13px; color: var(--muted); text-align: center; }
   }
   $('q').addEventListener('input', runSearch);
 
-  function renderAll() { renderCats(); renderSkills(); renderSkill(); renderStages(); renderRoute(); renderEta(); renderLad(); }
+  function renderAll() { $('route').classList.remove('calm'); renderCats(); renderSkills(); renderSkill(); renderStages(); renderRoute(); renderEta(); renderLad(); }
   window.addEventListener('hashchange', function () { if (fromHash()) renderAll(); });
 
   function routeText() {
