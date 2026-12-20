@@ -608,7 +608,7 @@ footer { font-size: 13px; color: var(--muted); text-align: center; }
       xa.forEach(function (x) { var row = el('div'); var a1 = el('a', null, x.t); a1.href = BASE + x.h; a1.target = '_blank'; a1.rel = 'noopener'; row.appendChild(a1); row.appendChild(document.createTextNode(' (' + x.info + ') · ')); var a2 = el('a', null, 'דף להדפסה'); a2.href = BASE + 'print-' + x.h.split('#')[1] + '.html'; a2.target = '_blank'; a2.rel = 'noopener'; row.appendChild(a2); xb.appendChild(row); });
       c.appendChild(xb);
     }
-    c.appendChild(el('p', 'lad-intro', 'מתוך המדרג של מרכז הל"ה באתר המרכז: תת-מיומנויות, ארבע רמות (מתחיל, מתפתח, מיומן, מוביל), כלי קצר לכל צעד ופעילויות מוכנות.'));
+    c.appendChild(el('p', 'lad-intro', 'מתוך המדרג של מרכז הל"ה באתר המרכז: יכולות ליבה, ארבע רמות (מתחיל, מתפתח, מיומן, מוביל), כלי קצר לכל צעד ופעילויות מוכנות.'));
     if (ids.length) {
       c.appendChild(el('div', 'grp-h', 'ליכולת "' + a.n + '"'));
       ids.forEach(function (id, i) { var b = ladBlock(id); if (b) { if (i === 0) b.open = true; c.appendChild(b); } });

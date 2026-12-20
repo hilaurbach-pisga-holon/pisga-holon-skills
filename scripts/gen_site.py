@@ -166,7 +166,7 @@ for idx, s in enumerate(ITEMS):
             extra += '<details class="from-rubric"%s><summary>פעילויות לכיתה (%d)</summary><ul class="sub-list">%s</ul></details>' % (
                 ' open' if is_core else '', len(rows), ''.join('<li><a href="%s">%s <span class="muted">· %s</span></a></li>' % (E(h), E(t), E(i)) for h, t, i in rows))
         if lad:
-            extra += '<details class="from-rubric"><summary>מהמדרג של המרכז: %s עם כלים</summary><ul class="sub-list">%s</ul></details>' % ('תת-מיומנות אחת' if len(a['lad']) == 1 else '%d תת-מיומנויות' % len(a['lad']), lad)
+            extra += '<details class="from-rubric"><summary>מהמדרג של המרכז: %s עם כלים</summary><ul class="sub-list">%s</ul></details>' % ('יכולת ליבה אחת' if len(a['lad']) == 1 else '%d יכולות ליבה' % len(a['lad']), lad)
         meta = []
         if a.get('g'): meta.append(E(a['g']))
         if a.get('s20'): meta.append('חלק מ"הלומד העצמאי"')
@@ -308,7 +308,7 @@ A = A[:end] + xhtml + A[end:]
 toc_end = A.index('</ul></nav>', A.index('<nav class="toc"'))
 A = A[:toc_end] + '<!--x-toc:start-->' + ''.join('<li><a href="#%s">%s</a></li>' % (x['id'], E(x['n'])) for x in XA) + '<!--x-toc:end-->' + A[toc_end:]
 A = A.replace('<div class="wrap backbar"><a class="back-wheel" href="all-skills.html#wheel">→ חזרה לגלגל המיומנויות</a></div>', '<div class="wrap backbar"><a class="back-wheel" href="skills.html">→ חזרה לכל המיומנויות</a></div>')
-A = re.sub(r'פעילויות של 5–15 דקות בתוך שיעור רגיל\. כל פעילות מקדמת תת-מיומנות אחת משלב לשלב',
+A = re.sub(r'פעילויות של 5–15 דקות בתוך שיעור רגיל\. כל פעילות מקדמת יכולת ליבה אחת משלב לשלב',
            'פעילויות של 5–15 דקות בתוך שיעור רגיל, לכל המיומנויות, הערכים והכשירויות. כל פעילות מקדמת יכולת אחת מרמה לרמה', A)
 open('activities.html', 'w', encoding='utf-8').write(A)
 
@@ -566,9 +566,9 @@ rub = rub.replace('<option value="other">שאר המיומנויות</option>', 
 i = rub.find('</select></label>', rub.find('id="f-skill"'))
 rub = rub[:i] + '<!--ALL-LAD-OPT-->' + ''.join(opts) + '<!--/ALL-LAD-OPT-->' + rub[i:]
 rub = re.sub(r'<p class="lead">כל <span data-count="total">.*?</p>',
-    '<p class="lead">כל <span data-count="total">%d</span> תתי-המיומנויות והרכיבים במקום אחד: <span data-count="team">76</span> בשלוש המשפחות שיש להן מדרג מלא, <span data-count="starter">%d</span> בשאר המיומנויות, ועוד %d בערכים ו-%d בכשירויות המשלימות. מחפשים מילה, מסננים לפי משפחה ומיומנות, או מציגים שלב אחד בלבד כדי לראות "מה רואים בכיתה" בשלב הזה.</p>' % (
+    '<p class="lead">כל <span data-count="total">%d</span> יכולות הליבה והרכיבים במקום אחד: <span data-count="team">76</span> בשלוש המשפחות שיש להן מדרג מלא, <span data-count="starter">%d</span> בשאר המיומנויות, ועוד %d בערכים ו-%d בכשירויות המשלימות. מחפשים מילה, מסננים לפי משפחה ומיומנות, או מציגים שלב אחד בלבד כדי לראות "מה רואים בכיתה" בשלב הזה.</p>' % (
     rub.count('<article class="sub '), rub.count('data-fam="other" data-skill'), rub.count('data-fam="val" data-skill'), rub.count('data-fam="comp" data-skill')), rub, count=1, flags=re.S)
-rub = re.sub(r'מוצגות \d+ מתוך \d+ תתי-מיומנויות', 'מוצגות %d מתוך %d תתי-מיומנויות' % ((rub.count('<article class="sub '),) * 2), rub, count=1)
+rub = re.sub(r'מוצגות \d+ מתוך \d+ יכולות ליבה', 'מוצגות %d מתוך %d יכולות ליבה' % ((rub.count('<article class="sub '),) * 2), rub, count=1)
 open('rubric.html', 'w', encoding='utf-8').write(rub)
 
 # ---------- css ----------

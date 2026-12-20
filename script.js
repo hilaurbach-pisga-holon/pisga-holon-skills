@@ -41,7 +41,7 @@
       c.classList.toggle("stage-only",!!s);
       [].forEach.call(c.querySelectorAll(".st"),function(li,i){li.classList.toggle("show",String(i+1)===s);});
     });
-    cnt.textContent="מוצגות "+n+" מתוך "+cards.length+" תתי-מיומנויות"; empty.hidden=n>0;
+    cnt.textContent="מוצגות "+n+" מתוך "+cards.length+" יכולות ליבה"; empty.hidden=n>0;
     var p=new URLSearchParams();if(q.value)p.set("q",q.value);if(fam.value)p.set("fam",fam.value);if(sk.value)p.set("skill",sk.value);if(s)p.set("stage",s);if(fin.checked)p.set("final","1");
     var u=location.pathname+(p.toString()?"?"+p:"")+location.hash; try{history.replaceState(null,"",u);}catch(e){}
   }
