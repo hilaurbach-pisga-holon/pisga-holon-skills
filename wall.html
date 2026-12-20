@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>בונים את המטוס תוך כדי טיסה</title>
+<title>מגדל הפיקוח: לוח הנחיתות</title>
 <script src="wall-config.js"></script>
 <meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
@@ -25,13 +25,13 @@ h1 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 900; line-height
 .ctrl { display: flex; gap: 8px; padding: 0 28px 8px; flex-wrap: wrap; }
 .ctrl button { font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .ctrl button[aria-pressed="true"] { color: var(--sky); background: var(--gold); border-color: var(--gold); }
-.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 16px; padding: 8px 28px 28px; align-items: start; }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 16px; padding: 8px 28px 28px; align-items: start; }
 .empty { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--muted); font-size: clamp(18px, 2vw, 26px); }
 .empty b { display: block; font-size: clamp(26px, 3vw, 40px); color: var(--ink); margin-bottom: 6px; }
 .card { background: var(--card); color: var(--cink); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; cursor: zoom-in; box-shadow: 0 14px 34px rgba(0,0,0,.25); position: relative; }
 .card.fresh { animation: land .9s ease-out both; }
 @keyframes land { 0% { opacity: 0; transform: translateY(-24px) scale(.97); } 60% { opacity: 1; } 100% { transform: none; } }
-.card.fresh::after { content: 'חדש על הקיר'; position: absolute; top: -10px; left: 14px; background: var(--gold); color: var(--sky); font-size: 12px; font-weight: 900; border-radius: 999px; padding: 2px 10px; animation: fade 6s forwards; }
+.card.fresh::after { content: 'נחת עכשיו'; position: absolute; top: -10px; left: 14px; background: var(--gold); color: var(--sky); font-size: 12px; font-weight: 900; border-radius: 999px; padding: 2px 10px; animation: fade 6s forwards; }
 @keyframes fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 .chead { display: flex; gap: 10px; align-items: flex-start; }
 .gate { flex: none; background: var(--sky); color: var(--gold); border-radius: 12px; padding: 4px 10px; text-align: center; line-height: 1.1; }
@@ -62,17 +62,23 @@ body.noqr .qrbox { display: none; }
 .overlay .lv li span:first-child { font-size: clamp(14px, 1.3vw, 18px); }
 .overlay .def, .overlay .move { font-size: clamp(16px, 1.6vw, 22px); }
 .foot { text-align: center; color: var(--muted); font-size: 12px; padding: 0 0 16px; }
-.minibox { flex: none; width: 92px; }
-.mini { width: 100%; display: block; }
-.mini path { fill: #E7ECF4; stroke: #C5CDDB; stroke-width: 1.5; }
-.mini path.on { fill: #FFC845; stroke: #E0A800; }
-.pt { border-right: 4px solid #FFC845; padding: 2px 10px 2px 0; display: flex; flex-direction: column; gap: 4px; }
-.pt > b { font-size: 12px; font-weight: 900; color: var(--cmuted); }
-.pt.todo { border-right-color: var(--line); }
-.pt.todo .def, .pt.todo .move { color: #B6BFCE; background: transparent; padding: 0; }
-.pt .move { margin: 0; }
-.overlay .pt > b { font-size: clamp(14px, 1.3vw, 18px); }
-.overlay .minibox { width: 180px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.st { position: relative; background: #F4F6FA; border-top: 5px solid var(--c); border-radius: 10px; padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.35; }
+.st + .st::before { content: '←'; position: absolute; right: -9px; top: 6px; color: var(--cmuted); font-weight: 900; font-size: 12px; }
+.st.now { background: #FFF4CF; box-shadow: 0 0 0 2px #FFC845 inset; }
+.sth { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.sth b { font-size: 13px; font-weight: 900; }
+.sth em { font-style: normal; font-size: 11px; font-weight: 800; color: #8A5A00; }
+.stn { width: 18px; height: 18px; border-radius: 6px; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 900; }
+.st p { margin: 0; }
+.st .see { font-weight: 700; }
+.st.blank .see { color: #B6BFCE; }
+.st .q small { display: block; font-size: 10.5px; font-weight: 800; color: var(--cmuted); }
+.overlay .steps { gap: 14px; }
+.overlay .st { font-size: clamp(15px, 1.5vw, 21px); padding: 10px 12px; }
+.overlay .sth b { font-size: clamp(15px, 1.4vw, 20px); }
+.overlay .st .q small { font-size: clamp(12px, 1vw, 15px); }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } .st + .st::before { display: none; } }
 @media (prefers-reduced-motion: reduce) { .card.fresh { animation: none; } }
 @media (max-width: 640px) { .top { flex-wrap: wrap; padding: 14px 16px 8px; } .ctrl, .board { padding-left: 16px; padding-right: 16px; } .qrbox { display: none; } }
 </style>
@@ -80,20 +86,20 @@ body.noqr .qrbox { display: none; }
 <body>
 <div id="notset" hidden style="background:#FDE8E1;color:#B2361A;font-weight:700;padding:12px 16px;text-align:center">הקיר עוד לא מחובר לגיליון. צריך להדביק את כתובת ה-exec בקובץ wall-config.js.</div>
 <div class="top">
-  <div class="tower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC845" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(24,0) scale(-1,1)"><path d="M2 12h20"/><path d="M13 12l-5-7h3l7 7-7 7H8z"/><path d="M4 12l-2-3M4 12l-2 3"/></g></svg></div>
+  <div class="tower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC845" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21l1-9h4l1 9"/><path d="M7 12h10l-1.5-4h-7z"/><path d="M12 8V4"/><path d="M9.5 3.5a3.5 3.5 0 0 1 5 0"/></svg></div>
   <div>
-    <h1>בונים את המטוס תוך כדי טיסה</h1>
-    <p class="sub">המטוסים של השולחנות, בזמן אמת: גוף, כנפיים ומנוע · מרכז הל"ה למיומנויות</p>
+    <h1>מגדל הפיקוח: לוח הנחיתות</h1>
+    <p class="sub">טיסה הל״ה 2 · מצגות השלבים של השולחנות, בזמן אמת · מרכז הל"ה למיומנויות</p>
   </div>
-  <div class="stat"><b id="count">0</b><span>מטוסים על הקיר</span></div>
+  <div class="stat"><b id="count">0</b><span>שולחנות נחתו</span></div>
   <div class="qrbox"><div id="qr"></div>סורקים ושולחים</div>
 </div>
 <div class="ctrl">
-  <button type="button" id="tCam" aria-pressed="true">סימון מילים שלא רואים בכיתה</button>
+  <button type="button" id="tCam" aria-pressed="true">סימון מבחן המצלמה</button>
   <button type="button" id="tQr" aria-pressed="true">ברקוד</button>
 </div>
 <main class="board" id="board" aria-live="polite">
-  <div class="empty"><b>המטוסים בבנייה</b>ממתינים למטוס הראשון...</div>
+  <div class="empty"><b>המסלולים בדרך</b>ממתינים לשולחן הראשון שינחת...</div>
 </main>
 <div class="foot">הצעה של מרכז הל"ה למיומנויות, פסג"ה חולון · לחיצה על כרטיס מגדילה אותו</div>
 
@@ -114,38 +120,37 @@ function camText(parent, text) {
   });
   return n;
 }
-function part(name, filled) { var s = el('div', 'pt' + (filled ? '' : ' todo')); s.appendChild(el('b', null, name)); return s; }
+var Q = [['מלווים: ', 'מלווים'], ['יודעים: ', 'יודעים']];
 function card(r, fresh) {
   var c = el('article', 'card' + (fresh ? ' fresh' : ''));
   var h = el('div', 'chead');
   var g = el('div', 'gate'); g.appendChild(el('small', null, 'שולחן')); g.appendChild(el('b', null, r.table)); h.appendChild(g);
   var ct = el('div', 'ct');
-  if (r.group) ct.appendChild(el('div', 'grp', r.group));
   ct.appendChild(el('h2', null, r.skill || 'מיומנות'));
-  if (r.ability) ct.appendChild(el('div', 'ab', r.ability));
-  h.appendChild(ct);
-  var levels = ['l1', 'l2', 'l3', 'l4'].map(function (k, i) { return { k: k, i: i, v: r[k] }; }).filter(function (x) { return x.v; });
-  var hasBody = !!(r.skill), hasWings = levels.length > 0, hasEngine = !!r.tmove;
-  var sv = '<svg class="mini" viewBox="0 0 120 40" aria-hidden="true"><g transform="translate(120,0) scale(-1,1)"><path class="' + (hasWings ? 'on' : '') + '" d="M50 20 L32 3 L42 3 L68 20 L42 37 L32 37 Z"/><path class="' + (hasBody ? 'on' : '') + '" d="M14 20 Q14 16 20 16 L96 16 Q110 17 114 20 Q110 23 96 24 L20 24 Q14 24 14 20 Z"/><path class="' + (hasEngine ? 'on' : '') + '" d="M14 20 L6 10 L14 10 L24 18 Z M14 20 L6 30 L14 30 L24 22 Z"/></g></svg>';
-  var m = el('div', 'minibox'); m.innerHTML = sv; h.appendChild(m);
-  c.appendChild(h);
-  var b1 = part('גוף · מה מפרקים', hasBody);
-  if (r.def) b1.appendChild(el('p', 'def', r.def)); else if (!hasBody) b1.appendChild(el('p', 'def', 'בבנייה...'));
-  c.appendChild(b1);
-  var b2 = part('כנפיים · מאיפה ולאן', hasWings), hits = 0;
-  if (hasWings) {
-    var ol = el('ol', 'lv');
-    levels.forEach(function (x) {
-      var li = el('li'); var t = el('span', null, LV[x.i][0]); t.style.setProperty('--c', LV[x.i][1]); li.appendChild(t);
-      var s = el('span'); hits += camText(s, x.v); li.appendChild(s); ol.appendChild(li);
+  var sub = [r.ability, r.group].filter(Boolean).join(' · ');
+  if (sub) ct.appendChild(el('div', 'ab', sub));
+  h.appendChild(ct); c.appendChild(h);
+  var nowName = (r.tfrom || '').split(' ')[0], hits = 0;
+  var ol = el('ol', 'steps');
+  ['l1', 'l2', 'l3', 'l4'].forEach(function (k, i) {
+    var li = el('li', 'st' + (r[k] ? '' : ' blank') + (LV[i][0] === nowName ? ' now' : ''));
+    li.style.setProperty('--c', LV[i][1]);
+    var hd = el('div', 'sth'); hd.appendChild(el('span', 'stn', String(i + 1))); hd.appendChild(el('b', null, LV[i][0]));
+    if (LV[i][0] === nowName) hd.appendChild(el('em', null, 'רוב התלמידים כאן'));
+    li.appendChild(hd);
+    if (!r[k]) li.appendChild(el('p', 'see', '...'));
+    String(r[k] || '').split('\n').forEach(function (line, n) {
+      if (!line) return;
+      var q = Q.filter(function (x) { return line.indexOf(x[0]) === 0; })[0];
+      if (q) { var p = el('p', 'q'); p.appendChild(el('small', null, q[1])); p.appendChild(document.createTextNode(line.slice(q[0].length))); li.appendChild(p); }
+      else { var s = el('p', 'see'); hits += camText(s, line); li.appendChild(s); }
     });
-    b2.appendChild(ol);
-  } else b2.appendChild(el('p', 'def', 'בבנייה...'));
-  c.appendChild(b2);
-  var b3 = part('מנוע · הצעד' + (r.tfrom ? ' מ' + r.tfrom.replace(' ← ', ' ל') : ''), hasEngine);
-  b3.appendChild(el('p', 'move', r.tmove || 'בבנייה...'));
-  c.appendChild(b3);
-  if (hits) c.appendChild(el('span', 'camflag', hits + (hits === 1 ? ' מילה שלא רואים בכיתה' : ' מילים שלא רואים בכיתה')));
+    ol.appendChild(li);
+  });
+  c.appendChild(ol);
+  if (r.def) c.appendChild(el('p', 'def', r.def));
+  if (r.tmove) { var m = el('div', 'move'); m.appendChild(el('b', null, 'הצעד' + (r.tfrom && r.tfrom.indexOf('←') > -1 ? ': ' + r.tfrom : ''))); m.appendChild(document.createTextNode(r.tmove)); c.appendChild(m); }
+  if (hits) c.appendChild(el('span', 'camflag', 'מבחן המצלמה: ' + hits + (hits === 1 ? ' מילה לבדיקה' : ' מילים לבדיקה')));
   c.addEventListener('click', function (e) { e.stopPropagation(); if (!c.closest('.overlay')) openCard(r.table); });
   return c;
 }
