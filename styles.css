@@ -560,3 +560,25 @@ details.guide summary{cursor:pointer;font-weight:700;color:#29275E}
 @media (max-width:980px){.stm-list{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.stm-list{grid-template-columns:1fr}}
 @media print{.stm-copy,.stm-find,#st-open,#st-close{display:none}.stm-item{break-inside:auto}.stm{break-inside:avoid}}
+
+.cal-proto{grid-template-columns:repeat(5,1fr)}
+.cal-proto li span{font-size:.92rem}
+.cal-bar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1.2rem 0}
+.cal-item>h2{border-bottom:4px solid var(--fam);padding-bottom:.3rem}
+.cal-ab{border:1px solid var(--line);border-inline-start:6px solid var(--fam);border-radius:var(--radius);padding:1.1rem 1.3rem;margin:1rem 0;background:#fff;scroll-margin-top:140px}
+.cal-ab h3{margin:0 0 .4rem;color:var(--navy)}
+.cal-sc{background:var(--fam-l);border-radius:10px;padding:.6rem .9rem}
+.cal-list{list-style:none;padding:0;margin:.8rem 0;display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.cal{background:var(--bg);border-top:4px solid var(--fam);border-radius:10px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.4rem}
+.cal.lv1{border-top-color:#cfd0dc}.cal.lv2{border-top-color:color-mix(in srgb,var(--fam) 45%,#fff)}.cal.lv3{border-top-color:color-mix(in srgb,var(--fam) 75%,#fff)}.cal.lv4{background:var(--fam-l)}
+.cal p{margin:0}.cal-n{font-weight:700;color:var(--navy);font-size:.88rem}.cal-see{font-size:.96rem}
+.cal-ans{border-top:1px dashed var(--line);padding-top:.4rem;display:flex;flex-direction:column;gap:.25rem}
+.cal-lv{font-weight:700;color:var(--fam-d)}.cal-rub{font-size:.85rem;color:var(--muted)}.cal-why{font-size:.9rem}
+.cal-tell{background:#FFF7E8;border-radius:10px;padding:.6rem .9rem;margin:.4rem 0}
+.cal-hidden .cal{cursor:pointer;border-top-color:#cfd0dc;background:var(--bg)}
+.cal-hidden .cal .cal-ans{display:none}.cal-hidden .cal.shown .cal-ans{display:flex}
+.cal-hidden .cal:not(.shown)::after{content:"לחיצה לחשיפת הרמה";font-size:.8rem;color:var(--muted);margin-top:auto}
+.cal-hidden .cal-tell{display:none}
+@media (max-width:980px){.cal-list{grid-template-columns:1fr 1fr}.cal-proto{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.cal-list,.cal-proto{grid-template-columns:1fr}}
+@media print{.cal-bar,.gl-toc{display:none}.cal-ab{break-inside:avoid}}
