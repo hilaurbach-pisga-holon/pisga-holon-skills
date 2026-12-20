@@ -172,9 +172,9 @@ for idx, s in enumerate(ITEMS):
         if a.get('s20'): meta.append('חלק מ"הלומד העצמאי"')
         abs_html += ('<article class="ab" id="%s"><header class="ab-head"><span class="code">%s</span><h3>%s</h3></header>%s'
                      '<p class="def">%s</p><ol class="lv-track" aria-label="ארבע רמות והצעדים ביניהן">%s</ol>%s'
-                     '<p class="ab-links"><a class="btn" href="route.html#%s">פתיחה במחשב המסלול</a>%s</p></article>') % (
+                     '<p class="ab-links"><a class="btn" href="route.html#%s">פתיחה במחשב המסלול</a> <a class="ab-src" href="statements.html#st-%s">היגדים לתעודה מדברת</a>%s</p></article>') % (
             a['id'], a['id'], E(a['n']), ('<p class="ab-meta">%s</p>' % ' · '.join(meta)) if meta else '', E(a['d']), track, extra,
-            a['id'], (' <a class="ab-src" href="%s" target="_blank" rel="noopener">המקור הרשמי%s</a>' % (E(a['l']), (', עמ\' ' + E(a['p'])) if a.get('p') else '')) if a.get('l') else '')
+            a['id'], a['id'], (' <a class="ab-src" href="%s" target="_blank" rel="noopener">המקור הרשמי%s</a>' % (E(a['l']), (', עמ\' ' + E(a['p'])) if a.get('p') else '')) if a.get('l') else '')
     prev = ITEMS[idx - 1] if idx else None
     nxt = ITEMS[idx + 1] if idx + 1 < len(ITEMS) else None
     pn = '<nav class="wrap pn" aria-label="מעבר בין פריטים">%s%s</nav>' % (
@@ -182,7 +182,7 @@ for idx, s in enumerate(ITEMS):
         ('<a href="%s">%s ←</a>' % (fn(nxt['id']), E(nxt['n']))) if nxt else '<span></span>')
     core_flag = '<p class="core-flag">מיומנות ליבה של חולון</p>' if is_core else ''
     kit = ('<div class="kit-box"><h2>כלי הערכה להדפסה</h2><p>כרטיס הערכה עצמית לתלמיד, בניסוח "אני...", וטבלת תצפית למורה לכל ה%s.</p>'
-           '<p><a class="btn" href="%s">לכלי ההערכה ←</a></p></div>') % (u, kitfn(s['id']))
+           '<p><a class="btn" href="%s">לכלי ההערכה ←</a></p><p class="small"><a href="statements.html#st-%s">היגדים לתעודה מדברת</a></p></div>') % (u, kitfn(s['id']), s['id'])
     core_intro = ''
     if is_core:
         core_intro = ('<section class="wrap block core-how"><h2>איך עובדים עם מיומנות ליבה</h2><ol class="steps">'
