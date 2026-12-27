@@ -76,6 +76,7 @@ h1,.f{font-family:"Secular One",Assistant,sans-serif;font-weight:400;margin:0}
 var PLACE = '';
 var q = new URLSearchParams(location.search);
 var n = (q.get('n') || '').trim().slice(0, 60), s = (q.get('s') || '').trim().slice(0, 80);
+var pq = (q.get('p') || '').trim().slice(0, 80); if (pq) PLACE = pq;
 if (n) document.getElementById('nm').textContent = n;
 document.getElementById('sc').textContent = s;
 document.getElementById('pl').textContent = PLACE || 'יישלח בהמשך';
