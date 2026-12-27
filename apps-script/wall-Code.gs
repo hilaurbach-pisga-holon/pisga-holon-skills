@@ -72,3 +72,10 @@ function doPost(e) {
     return json_({ ok: false, error: String(err && err.message || err) });
   }
 }
+
+/** להרצה ידנית מהעורך: מוחק את כל השורות בלשונית "תוצרים", כולל הכותרות. השליחה הבאה תיצור כותרות חדשות. */
+function clearBank() {
+  var sh = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  if (sh) sh.clear();
+  Logger.log('הבנק נוקה');
+}
