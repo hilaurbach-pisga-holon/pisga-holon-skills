@@ -4,7 +4,7 @@
  * הטופס והקיר עצמם נמצאים באתר המרכז ב-GitHub.
  */
 var SHEET_NAME = 'תוצרים';
-var HEAD = ['זמן', 'שולחן', 'שם הקבוצה', 'מיומנות', 'יכולת', 'הגדרה במשפט', 'מתחיל', 'מתפתח', 'מיומן', 'מוביל', 'מעבר: מאיזו רמה', 'מעבר: מה עושים בכיתה'];
+var HEAD = ['זמן', 'שולחן', 'שם הקבוצה', 'מיומנות', 'יכולת', 'הגדרה במשפט', 'מתגלה', 'מתפתח.ת', 'מסוגל.ת', 'מיומן.ת', 'מעבר: מאיזו רמה', 'מעבר: מה עושים בכיתה'];
 var KEYS = ['ts', 'table', 'group', 'skill', 'ability', 'def', 'l1', 'l2', 'l3', 'l4', 'tfrom', 'tmove'];
 
 function json_(o) {
@@ -39,12 +39,12 @@ function doGet() {
         KEYS.forEach(function (k, i) { o[k] = r[i] instanceof Date ? String(r[i].getTime()) : String(r[i]); });
         return o;
       });
-    rows.sort(function (a, b) { return Number(a.table) - Number(b.table); });
+    rows.sort(function (a, b) { return Number(a.table) - Number(b.table) || (a.ability < b.ability ? -1 : a.ability > b.ability ? 1 : 0); });
   }
   return json_({ rows: rows });
 }
 
-/** הטופס שולח לכאן. שולחן ששולח שוב מעדכן את השורה שלו. */
+/** הטופס שולח לכאן, שורה לכל יכולת ליבה. שולחן ששולח שוב את אותה יכולת מעדכן את השורה שלה. */
 function doPost(e) {
   try {
     var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
@@ -59,8 +59,8 @@ function doPost(e) {
       var sh = sheet_();
       var n = sh.getLastRow(), at = -1;
       if (n > 1) {
-        var t = sh.getRange(2, 2, n - 1, 1).getValues();
-        for (var i = 0; i < t.length; i++) if (String(t[i][0]) === table) { at = i + 2; break; }
+        var t = sh.getRange(2, 2, n - 1, 4).getValues();
+        for (var i = 0; i < t.length; i++) if (String(t[i][0]) === table && String(t[i][3]) === row[4]) { at = i + 2; break; }
       }
       if (at > 0) sh.getRange(at, 1, 1, row.length).setValues([row]);
       else sh.appendRow(row);
