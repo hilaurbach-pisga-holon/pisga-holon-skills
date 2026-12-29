@@ -7,7 +7,7 @@
 <title>כרטיס עלייה · ממיומנויות לצעדים - מפגש מנהלים עירוני</title>
 <meta property="og:title" content="כרטיס עלייה · ממיומנויות לצעדים - מפגש מנהלים עירוני">
 <meta property="og:description" content="יום שלישי 5.1.2027 · 13:00">
-<meta property="og:image" content="https://hilaurbach-pisga-holon.github.io/pisga-holon-skills/assets/pass/og-pass.jpg?v=2">
+<meta property="og:image" content="https://hilaurbach-pisga-holon.github.io/pisga-holon-skills/assets/pass/og-pass.jpg?v=3">
 <style>
 @font-face{font-family:Assistant;src:url(assets/Assistant-400-hebrew.woff2) format('woff2');font-weight:400}
 @font-face{font-family:Assistant;src:url(assets/Assistant-600-hebrew.woff2) format('woff2');font-weight:600}
@@ -29,6 +29,7 @@ h1,.f{font-family:"Secular One",Assistant,sans-serif;font-weight:400;margin:0}
 .skip{display:block;margin:12px auto 0;background:#F4C24D;border:0;border-radius:26px;color:#13223F;font:700 17px Assistant,sans-serif;cursor:pointer;min-height:48px;padding:0 26px;touch-action:manipulation}
 .vw{position:relative}.snd{position:absolute;bottom:12px;left:12px;background:rgba(19,34,63,.78);color:#fff;border:0;border-radius:20px;font:700 14px Assistant,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer}
 .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(244,194,77,.95);color:#13223F;font-size:34px;cursor:pointer}
+.gate{position:absolute;inset:0;width:100%;border:0;border-radius:18px;background:rgba(19,34,63,.35);display:flex;align-items:flex-end;justify-content:center;padding:0 16px 40px;cursor:pointer}.gate[hidden]{display:none}.gate span{background:#F4C24D;color:#13223F;font:700 18px Assistant,sans-serif;white-space:nowrap;border-radius:32px;padding:16px 22px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .cut{position:relative;height:28px;border-top:3px dashed var(--line)}
 .cut::before,.cut::after{content:"";position:absolute;top:-16px;width:28px;height:28px;border-radius:50%;background:var(--bg)}
 .cut::before{right:-14px}.cut::after{left:-14px}
@@ -53,7 +54,7 @@ h1,.f{font-family:"Secular One",Assistant,sans-serif;font-weight:400;margin:0}
 <main class="pass locked" id="pass">
 <div class="head"><div><small>כרטיס עלייה</small><div class="f">ממיומנויות לצעדים</div><small>מפגש מנהלים עירוני</small></div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#38A5D7" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" transform="rotate(-90 12 12)"/></svg></div>
 <div class="to"><div class="k">נוסע/ת</div><h1 class="f" id="nm"></h1><div class="k" id="sc"></div></div>
-<div class="vid"><div class="vw"><video id="v" src="assets/pass/teaser.mp4?v=2" poster="assets/pass/poster.jpg?v=2" playsinline preload="auto"></video><button class="snd" id="snd" type="button" >🔊 צליל פועל</button><button class="play" id="play" type="button" aria-label="הפעלת הסרטון" hidden>▶</button></div><p id="vt">הכרטיס המלא ייפתח בסוף הסרטון</p><button class="skip" id="skip" type="button">לפתיחת הכרטיס עכשיו ✈</button></div>
+<div class="vid"><div class="vw"><video id="v" src="assets/pass/teaser.mp4?v=3" poster="assets/pass/poster.jpg?v=3" playsinline preload="auto"></video><button class="snd" id="snd" type="button" >🔊 צליל פועל</button><button class="play" id="play" type="button" aria-label="הפעלת הסרטון" hidden>▶</button><button class="gate" id="gate" type="button" hidden><span>🔊 הקישו להפעלה עם צליל</span></button></div><p id="vt">הכרטיס המלא ייפתח בסוף הסרטון</p><button class="skip" id="skip" type="button">לפתיחת הכרטיס עכשיו ✈</button></div>
 <div class="lockmsg">הכרטיס ייפתח בסוף הסרטון</div>
 <div class="cut"></div>
 <div class="det" id="det">
@@ -97,20 +98,16 @@ v.addEventListener('play', function () { pl.hidden = true; });
 v.addEventListener('pause', function () { if (!v.ended) pl.hidden = false; });
 v.addEventListener('ended', function () { pl.hidden = false; pl.textContent = '↻'; });
 v.addEventListener('click', function () { if (v.paused) v.play().catch(function () {}); else v.pause(); });
-// הצליל פועל כברירת מחדל. אם הדפדפן חוסם ניגון אוטומטי עם צליל, מתחילים מושתק והנגיעה הראשונה במסך מפעילה אותו
-function firstTap(e) {
-  document.removeEventListener('click', firstTap, true);
-  if (!v.muted || e.target.closest('#snd,#play,#skip,a')) return;
-  v.muted = false;
-  if (e.target === v && !v.paused) e.stopPropagation();
-}
+// הצליל פועל כברירת מחדל. אם הדפדפן חוסם ניגון אוטומטי עם צליל, הסרטון מחכה להקשה אחת ומתחיל עם צליל, ולא רץ מושתק
+var gate = document.getElementById('gate');
+function start() { gate.hidden = true; snd.hidden = false; pl.hidden = true; v.muted = false; v.play().catch(function () { pl.hidden = false; }); }
+gate.addEventListener('click', start);
+document.getElementById('skip').addEventListener('click', function () { if (!gate.hidden) { gate.hidden = true; snd.hidden = false; pl.hidden = false; } });
 v.muted = false;
 var tryPlay = v.play();
 if (tryPlay && tryPlay.catch) tryPlay.catch(function (err) {
-  if (!err || err.name !== 'NotAllowedError') { if (v.paused) pl.hidden = false; return; }
-  v.muted = true;
-  document.addEventListener('click', firstTap, true);
-  v.play().catch(function () { pl.hidden = false; });
+  if (err && err.name === 'NotAllowedError') { pl.hidden = true; snd.hidden = true; gate.hidden = false; }
+  else if (v.paused) pl.hidden = false;
 });
 </script>
 </body>
