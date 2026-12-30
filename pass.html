@@ -63,7 +63,7 @@ h1,.f{font-family:"Secular One",Assistant,sans-serif;font-weight:400;margin:0}
 <div><div class="k">עלייה למטוס</div><div class="v">13:00</div></div>
 <div><div class="k">טיסה</div><div class="v">מפגש מנהלים עירוני</div></div>
 <div><div class="k">יעד</div><div class="v">ייחשף במפגש</div></div>
-<div class="wide"><div class="k">שער העלייה</div><div class="v" id="pl"></div></div>
+<div class="wide"><div class="k">שער העלייה · מיקום המפגש</div><div class="v" id="pl"></div></div>
 <div class="wide" id="gw" hidden><div class="k">השולחן שלך</div><div class="v" id="gt"></div></div>
 </div>
 <p class="note">מחכים לראות אותך על המטוס ✈</p>
@@ -77,7 +77,7 @@ h1,.f{font-family:"Secular One",Assistant,sans-serif;font-weight:400;margin:0}
 </main>
 <script>
 // מקום המפגש: לעדכן כאן כשיהיה ידוע
-var PLACE = '';
+var PLACE = 'מרכז פסג״ה חולון, שביל האיזמל 10';
 var q = new URLSearchParams(location.search);
 var n = (q.get('n') || '').trim().slice(0, 60), s = (q.get('s') || '').trim().slice(0, 80);
 var pq = (q.get('p') || '').trim().slice(0, 80); if (pq) PLACE = pq;
